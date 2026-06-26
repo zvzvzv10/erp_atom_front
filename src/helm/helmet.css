@@ -1,0 +1,29 @@
+*{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  ::-webkit-scrollbar{width:9px;height:9px;}
+  ::-webkit-scrollbar-thumb{background:rgba(0,0,0,0.10);border-radius:9px;}
+  ::-webkit-scrollbar-thumb:hover{background:rgba(0,0,0,0.18);}
+  ::-webkit-scrollbar-track{background:transparent;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+  input{font-family:inherit;}
+  ::selection{background:#d2d2d755;}
+  /* collapsible sidebar */
+  aside.side{width:248px;}
+  aside.side[data-collapsed="true"]{width:76px;padding-left:12px;padding-right:12px;}
+  aside.side[data-collapsed="true"] .nav-label,aside.side[data-collapsed="true"] .acct-text{flex:0 0 0 !important;max-width:0;overflow:hidden;pointer-events:none;white-space:nowrap;}
+  aside.side[data-collapsed="true"] .nav-badge,aside.side[data-collapsed="true"] .logo-text,aside.side[data-collapsed="true"] .os-badge,aside.side[data-collapsed="true"] .acct-caret{width:0 !important;max-width:0;margin:0 !important;padding:0 !important;border:0 !important;overflow:hidden;pointer-events:none;white-space:nowrap;}
+  aside.side[data-collapsed="true"] .side-search{height:0;margin:0;padding:0;overflow:hidden;pointer-events:none;border:0;}
+  aside.side[data-collapsed="true"] .nav-item{justify-content:center;}
+  aside.side[data-collapsed="true"] .acct-row{justify-content:center;}
+  /* liquid-glass specular sweep */
+  @keyframes lgsheen{0%{transform:translateX(-120%);}100%{transform:translateX(220%);}}
+
+  /* --- UI/UX Pro Max: accessibility hardening (added on top of imported design) --- */
+  /* Visible focus ring for keyboard users; overrides inline outline:none on inputs */
+  :focus-visible{outline:2px solid #2A6BFF !important;outline-offset:2px;border-radius:8px;}
+  /* Don't show the ring on mouse click, only keyboard focus */
+  :focus:not(:focus-visible){outline:none;}
+  /* Respect reduced-motion preference */
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important;}
+  }
